@@ -33,8 +33,7 @@ class PDFIngestor:
                     continue
             doc.close()
             return chunks
-        except Exception as e:
-            st.error(f"PDF extraction error: {e}")
+        except Exception:
             return []
 
     def extract_concepts_and_prerequisites(self, text_chunk: str) -> List[Dict]:
@@ -47,8 +46,8 @@ class PDFIngestor:
         try:
             import google.generativeai as genai
 
-            # Use flash model for speed/cost in extraction tasks
-            model = genai.GenerativeModel("gemini-1.5-flash")
+            # Use gemini-pro model
+            model = genai.GenerativeModel("gemini-pro")
 
             prompt = f"""Extract key academic concepts and their prerequisite relationships from the text below.
 Return STRICTLY a JSON list of objects with this exact format - no prose, no markdown, no extra text:
@@ -101,7 +100,6 @@ Text (first 2000 chars):
                 return self.extract_concepts_and_prerequisites(json.dumps(concepts["concepts"]))
 
             return []
-        except Exception as e:
-            # Never crash the app; just log and return empty
-            st.warning(f"Concept extraction failed: {e}")
+        except Exception:
+            # Never crash the app; just return empty list
             return []

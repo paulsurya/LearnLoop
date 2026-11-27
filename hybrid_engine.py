@@ -70,7 +70,7 @@ Explicitly highlight any prerequisite foundational concepts they might be missin
 Provide a concise, helpful answer. If missing foundational concepts are identified, mention them clearly and explain why they matter. If the question cannot be answered from the provided context, say so honestly.
 """
 
-            model = genai.GenerativeModel("gemini-1.5-flash")
+            model = genai.GenerativeModel("gemini-pro")
             response = model.generate_content(prompt)
 
             # Robustly get the text response
@@ -82,7 +82,6 @@ Provide a concise, helpful answer. If missing foundational concepts are identifi
             # Fallback if model didn't return useful text
             return "I'm having trouble generating a response right now. Please try again with a different question or check your API key."
 
-        except Exception as e:
-            st.error(f"Error in generative explanation: {e}")
+        except Exception:
             # Return a readable error rather than traceback to the user
-            return f"Unable to generate explanation at this time. Error: {e}"
+            return "Unable to generate explanation at this time. Please check your API key and try again."
