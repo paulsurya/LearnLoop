@@ -9,7 +9,7 @@ import networkx as nx
 import json
 from typing import List, Dict, Set
 from openrouter import chat
-from learnloop_project_files.vector_store import embed_text
+from vector_store import embed_text
 
 # --- CONFIGURATION ---
 from config import LLM_MODEL, CHROMADB_DIR, COLLECTION_NAME, GRAPH_FILE
