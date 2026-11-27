@@ -551,7 +551,7 @@ with tab2:
     )
 
     if st.button("Get Hybrid Explanation", type="primary"):
-        if not GOOGLE_API_KEY and not os.getenv("GOOGLE_API_KEY"):
+        if not os.getenv("GOOGLE_API_KEY"):
             st.error("Please enter your Gemini API key in the sidebar to use the tutor.")
         else:
             with st.spinner("Analyzing semantic text and prerequisite root causes via Gemini..."):
@@ -580,7 +580,7 @@ with tab3:
     )
 
     if st.button("Generate Diagnostic Quiz", type="primary"):
-        if not GOOGLE_API_KEY and not os.getenv("GOOGLE_API_KEY"):
+        if not os.getenv("GOOGLE_API_KEY"):
             st.error("Please enter your Gemini API key in the sidebar.")
         else:
             with st.spinner("Generating diagnostic question via Gemini..."):
